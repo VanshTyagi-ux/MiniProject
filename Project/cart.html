@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>body { padding-bottom: 140px; } .pay-footer { bottom: 60px; z-index: 98; border-bottom: 1px solid #eee; }</style>
+</head>
+<body>
+
+    <header class="app-header sticky-top">
+        <a href="index.html" class="back-btn" style="padding: 10px; margin-left: -10px;"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        <div class="logo">My Cart</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="container cart-container">
+        <div class="address-box">
+            <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="text" id="active-address-text">
+                <strong>Loading Address...</strong>
+            </div>
+            <button class="change-btn" onclick="openAddressModal()">CHANGE</button>
+        </div>
+
+        <div id="cart-items-area">
+            <div class="empty-cart-msg hidden">
+                <i class="fa-solid fa-basket-shopping" style="font-size: 50px; color: #ccc;"></i>
+                <h3 style="margin-top: 10px;">Your cart is empty</h3>
+                <a href="index.html" class="browse-btn">Start Shopping</a>
+            </div>
+        </div>
+
+        <div id="bill-section" class="bill-details hidden">
+            <h3>Bill Details</h3>
+            <div class="row"><span>Item Total</span><span id="bill-item-total">₹0</span></div>
+            <div class="row"><span>Delivery Fee</span><span class="free">FREE</span></div>
+            <div class="row"><span>Platform Fee</span><span>₹5</span></div>
+            <hr>
+            <div class="row total"><span>To Pay</span><span id="bill-final-total">₹0</span></div>
+        </div>
+<div class="payment-options" style="margin-top: 20px; border-top: 1px dashed #ddd; padding-top: 15px;">
+    <h3 style="font-size: 1rem;">Payment Method</h3>
+    
+    <div style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+        <label style="display:flex; align-items:center; cursor: pointer;" onclick="showPaymentInput('upi')">
+            <input type="radio" name="payment" value="upi" id="radio-upi" style="margin-right: 15px; accent-color: #ff5200;">
+            <i class="fa-brands fa-google-pay" style="font-size: 24px; color: #5f6368; margin-right: 10px;"></i>
+            <div><b>UPI</b> <small>(GPay, PhonePe)</small></div>
+        </label>
+        
+        <div id="input-upi" class="hidden" style="margin-top: 10px; padding-left: 35px;">
+            <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g. mobile@upl)" 
+                   style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+        </div>
+    </div>
+
+    <div style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+        <label style="display:flex; align-items:center; cursor: pointer;" onclick="showPaymentInput('card')">
+            <input type="radio" name="payment" value="card" id="radio-card" style="margin-right: 15px; accent-color: #ff5200;">
+            <i class="fa-regular fa-credit-card" style="font-size: 20px; color: #5f6368; margin-right: 14px;"></i>
+            <div><b>Card</b> <small>(Credit / Debit)</small></div>
+        </label>
+
+        <div id="input-card" class="hidden" style="margin-top: 10px; padding-left: 35px;">
+            <input type="text" id="card-num" placeholder="Card Number" maxlength="16" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 5px;">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="width: 50%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                <input type="password" id="card-cvv" placeholder="CVV" maxlength="3" style="width: 50%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+            </div>
+        </div>
+    </div>
+
+    <div style="padding-bottom: 10px;">
+        <label style="display:flex; align-items:center; cursor: pointer;" onclick="showPaymentInput('cod')">
+            <input type="radio" name="payment" value="cod" id="radio-cod" style="margin-right: 15px; accent-color: #ff5200;">
+            <i class="fa-solid fa-money-bill-wave" style="font-size: 20px; color: #5f6368; margin-right: 14px;"></i>
+            <div><b>Cash on Delivery</b></div>
+        </label>
+    </div>
+</div>
+    <div id="address-modal" class="modal-overlay hidden" style="z-index: 200;">
+        <div class="modal-content" style="text-align: left;">
+            <h3>Select Address</h3>
+            <div id="address-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;"></div>
+            <button onclick="addNewAddress()" style="background: #ccc; color: black; margin-bottom: 10px; width: 100%;">+ Add New Address</button>
+            <button onclick="closeAddressModal()" style="background: var(--primary); width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <div id="pay-footer" class="pay-footer hidden">
+        <div class="total-view"><span id="footer-total" style="font-size: 1.2rem; font-weight: bold;">₹0</span><br><small>View Bill</small></div>
+        <button onclick="processCheckout()" class="pay-btn">Proceed to Pay <i class="fa-solid fa-caret-right"></i></button>
+    </div>
+
+    <div id="success-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="checkmark-circle"><i class="fa-solid fa-check" style="font-size: 40px; color: white;"></i></div>
+            <h2>Order Placed!</h2><p>Arriving in <b>30 minutes</b>.</p>
+            <button onclick="window.location.href='index.html'">Continue Shopping</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="all-categories.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+        <a href="account.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Account</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>renderCartPage();</script>
+</body>
+</html>

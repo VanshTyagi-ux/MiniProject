@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ShopSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: white; display: flex; flex-direction: column; height: 100vh; font-family: 'Segoe UI', sans-serif; }
+        .login-container { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; max-width: 500px; margin: 0 auto; width: 100%; }
+        .auth-tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 15px; text-align: center; font-weight: bold; color: #888; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: #ff5200; border-color: #ff5200; }
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group i { position: absolute; left: 15px; top: 14px; color: #888; }
+        .input-group input { width: 100%; padding: 12px 12px 12px 40px; border: 1px solid #ddd; border-radius: 8px; outline: none; box-sizing: border-box; }
+        .action-btn { width: 100%; padding: 15px; background: #ff5200; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; margin-top: 10px; cursor: pointer; }
+        .sub-text { text-align: center; margin-top: 15px; font-size: 0.9rem; color: #666; }
+        .skip-btn { display: block; text-align: center; margin-top: 20px; color: #ff5200; font-weight: bold; text-decoration: none; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: #ff5200; margin: 0;">ShopSphere</h1>
+            <p style="color: #666;">Grocery, Gadgets & More</p>
+        </div>
+
+        <div class="auth-tabs">
+            <div class="tab-btn active" onclick="switchTab('login')">Log In</div>
+            <div class="tab-btn" onclick="switchTab('signup')">Sign Up</div>
+        </div>
+
+        <div id="login-form">
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="login-email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="login-pass" placeholder="Password">
+            </div>
+            <button class="action-btn" onclick="handleLogin()">Log In</button>
+            <p class="sub-text">Forgot Password?</p>
+        </div>
+
+        <div id="signup-form" class="hidden">
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="reg-name" placeholder="Full Name">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="reg-email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="reg-pass" placeholder="Create Password">
+            </div>
+
+            <div class="input-group" style="border: none; padding: 0;">
+                <label style="display: block; font-weight: bold; margin-bottom: 10px; color: #555;">I want to:</label>
+                <div style="display: flex; gap: 20px;">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="radio" name="signup-role" value="buyer" checked style="width: auto; margin-right: 8px; accent-color: #ff5200;">
+                        Buy Products
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="radio" name="signup-role" value="seller" style="width: auto; margin-right: 8px; accent-color: #ff5200;">
+                        Sell Products
+                    </label>
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="handleSignup()">Create Account</button>
+        </div>
+        <a href="index.html" class="skip-btn">Skip for now &rarr;</a>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const tabs = document.querySelectorAll('.tab-btn');
+            if(tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+            const roleInput = document.querySelector('input[name="signup-role"]:checked');
+            const role = roleInput ? roleInput.value : "buyer"; 
+
+            if(name && email && pass) {
+                const newUser = { name: name, email: email, password: pass, role: role };
+                let userDB = JSON.parse(localStorage.getItem('userDB')) || [];
+                if (userDB.find(u => u.email === email)) {
+                    alert("Email already exists. Please Log In."); return;
+                }
+                userDB.push(newUser);
+                localStorage.setItem('userDB', JSON.stringify(userDB));
+                localStorage.setItem('activeUser', JSON.stringify(newUser));
+                alert(`Account Created as ${role.toUpperCase()}!`);
+                window.location.href = "index.html";
+            } else { alert("Please fill all details."); }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            if (!email || !pass) { alert("Please enter email and password."); return; }
+            const userDB = JSON.parse(localStorage.getItem('userDB')) || [];
+            const foundUser = userDB.find(u => u.email === email && u.password === pass);
+            if (foundUser) {
+                localStorage.setItem('activeUser', JSON.stringify(foundUser));
+                alert("Welcome back, " + foundUser.name + "!");
+                window.location.href = "index.html";
+            } else { alert("Invalid Email or Password."); }
+        }
+    </script>
+</body>
+</html>

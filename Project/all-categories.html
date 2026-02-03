@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Categories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header sticky-top">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <div class="logo">Departments</div>
+        <a href="cart.html" class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-badge">0</span>
+        </a>
+    </header>
+
+    <main class="container">
+        <h3 class="section-title">Explore All Departments</h3>
+        
+        <div class="category-list">
+            
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=grocery'">
+                <div class="icon-box bg-green"><img src="https://cdn-icons-png.flaticon.com/512/1261/1261163.png"></div>
+                <div class="text-box"><h4>Grocery & Staples</h4><small>Atta, Milk, Oil</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=electronics'">
+                <div class="icon-box bg-blue"><img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png"></div>
+                <div class="text-box"><h4>Electronics</h4><small>Gadgets & More</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=fashion'">
+                <div class="icon-box bg-pink"><img src="https://cdn-icons-png.flaticon.com/512/3050/3050253.png"></div>
+                <div class="text-box"><h4>Fashion</h4><small>Clothing & Footwear</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=beauty'">
+                <div class="icon-box bg-purple"><img src="https://cdn-icons-png.flaticon.com/512/3050/3050239.png"></div>
+                <div class="text-box"><h4>Beauty</h4><small>Skincare & Makeup</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=home'">
+                <div class="icon-box bg-orange">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1004/1004975.png">
+                </div>
+                <div class="text-box"><h4>Home & Kitchen</h4><small>Cookware, Decor</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=sports'">
+                <div class="icon-box bg-teal">
+                    <img src="https://cdn-icons-png.flaticon.com/512/864/864817.png">
+                </div>
+                <div class="text-box"><h4>Sports & Fitness</h4><small>Cricket, Gym</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=toys'">
+                <div class="icon-box bg-yellow">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png">
+                </div>
+                <div class="text-box"><h4>Toys & Games</h4><small>Kids favourites</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="cat-list-item" onclick="window.location.href='category.html?type=books'">
+                <div class="icon-box bg-grey">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3330/3330314.png">
+                </div>
+                <div class="text-box"><h4>Books & Stationery</h4><small>Study material</small></div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="all-categories.html" class="nav-item active"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+        <a href="account.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Account</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header sticky-top">
+        <div class="logo">ShopSphere</div>
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search products...">
+        </div>
+        <a href="cart.html" class="cart-icon"><i class="fa-solid fa-cart-shopping"></i><span id="cart-badge">0</span></a>
+    </header>
+
+    <main class="container">
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h2>Delivery within Minutes</h2>
+                <p>Groceries & Gadgets in minutes.</p>
+            </div>
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" alt="Delivery">
+        </div>
+
+       <h3 class="section-title">Shop by Category</h3>
+        <div class="category-grid">
+            <div class="cat-card" onclick="window.location.href='category.html?type=electronics'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png"><span>Electronics</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=grocery'">
+                <img src="https://cdn-icons-png.flaticon.com/512/1261/1261163.png"><span>Grocery</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=fashion'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3050/3050253.png"><span>Fashion</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=beauty'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3050/3050239.png"><span>Beauty</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=home'">
+                <img src="https://cdn-icons-png.flaticon.com/512/1004/1004975.png"><span>House</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=sports'">
+                <img src="https://cdn-icons-png.flaticon.com/512/864/864817.png"><span>Sports</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=toys'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png"><span>Toys</span>
+            </div>
+            <div class="cat-card" onclick="window.location.href='category.html?type=books'">
+                <img src="https://cdn-icons-png.flaticon.com/512/3330/3330314.png"><span>Books</span>
+            </div>
+        </div>
+        <h3 class="section-title" style="color: #ff5200;">💥 Special Offers</h3>
+        <div id="special-offers-list" class="product-scroll-row">
+            </div>
+
+        <h3 class="section-title">Trending Near You</h3>
+        <div id="product-list" class="product-grid">
+             </div>
+
+<h3 class="section-title">Recently Viewed</h3>
+<div id="recent-list" class="product-scroll-row">
+    </div>
+        <br><br><br> </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="all-categories.html" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+        <a href="account.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Account</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

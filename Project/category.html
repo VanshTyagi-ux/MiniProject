@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header sticky-top">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <div class="logo" id="page-title">Category</div>
+        <a href="cart.html" class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-badge">0</span>
+        </a>
+    </header>
+
+    <main class="container">
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="window.location.reload()">All</button>
+            <button class="filter-btn" onclick="filterSort('low')">Price: Low to High</button>
+            <button class="filter-btn" onclick="filterSort('high')">Price: High to Low</button>
+        </div>
+
+        <div id="category-product-list" class="product-grid">
+            </div>
+
+        <div id="empty-msg" class="empty-cart-msg hidden">
+            <h3>No products found in this category.</h3>
+            <a href="index.html" class="browse-btn">Go Back</a>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="all-categories.html" class="nav-item active">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+        <a href="account.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Account</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        // Run the filter logic immediately when this page loads
+        renderCategoryPage();
+    </script>
+</body>
+</html>
